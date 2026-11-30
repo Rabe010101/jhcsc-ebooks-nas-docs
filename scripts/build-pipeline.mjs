@@ -95,6 +95,65 @@ async function main() {
   }
   log(`Verified search index generation: dist/web-portal/search_index.json (${fs.statSync(searchIndexPath).size} bytes)`);
 
+  // Stage 1b: Apply Offline File-Protocol Compatibility Patch (for direct Google Drive / File Explorer viewing)
+  log('--- Stage 1b: Applying Offline File-Explorer (file://) Navigation & Search Patch ---');
+  let rawSearchJson = fs.readFileSync(searchIndexPath, 'utf8');
+  rawSearchJson = rawSearchJson.replace(/"url":"\.\/"/g, '"url":"index.html"');
+  fs.writeFileSync(searchIndexPath, rawSearchJson, 'utf8');
+
+  const inlineSearchJsPath = path.join(WEB_OUT_DIR, 'gitbook', 'search_index_inline.js');
+  fs.writeFileSync(
+    inlineSearchJsPath,
+    `window.__HONKIT_OFFLINE_SEARCH_INDEX__ = ${rawSearchJson};\n`,
+    'utf8'
+  );
+
+  const searchLunrJsPath = path.join(
+    WEB_OUT_DIR,
+    'gitbook',
+    '@honkit',
+    'honkit-plugin-lunr',
+    'search-lunr.js'
+  );
+  if (fs.existsSync(searchLunrJsPath)) {
+    let lunrJs = fs.readFileSync(searchLunrJsPath, 'utf8');
+    lunrJs = lunrJs.replace(
+      'fetch(gitbook.state.basePath + "/search_index.json", { credentials: "same-origin" })',
+      '(window.__HONKIT_OFFLINE_SEARCH_INDEX__ ? Promise.resolve({ ok: true, json: function () { return Promise.resolve(window.__HONKIT_OFFLINE_SEARCH_INDEX__); } }) : fetch(gitbook.state.basePath + "/search_index.json", { credentials: "same-origin" }))'
+    );
+    fs.writeFileSync(searchLunrJsPath, lunrJs, 'utf8');
+  }
+
+  const themeJsPath = path.join(WEB_OUT_DIR, 'gitbook', 'theme.js');
+  if (fs.existsSync(themeJsPath)) {
+    let themeJs = fs.readFileSync(themeJsPath, 'utf8');
+    themeJs = themeJs.replace(
+      'if(!ke||h){location.href=t;return}',
+      'if(location.protocol==="file:"||!ke||h){location.href=t;return}'
+    );
+    fs.writeFileSync(themeJsPath, themeJs, 'utf8');
+  }
+
+  const htmlPortalFiles = fs.readdirSync(WEB_OUT_DIR).filter((f) => f.endsWith('.html'));
+  for (const htmlFile of htmlPortalFiles) {
+    const htmlFilePath = path.join(WEB_OUT_DIR, htmlFile);
+    let htmlContent = fs.readFileSync(htmlFilePath, 'utf8');
+    // Replace directory-style root links ("./" and ".") with explicit "index.html" so file:// never opens directory index
+    htmlContent = htmlContent
+      .replace(/href="\.\/"/g, 'href="index.html"')
+      .replace(/data-path="\.\/"/g, 'data-path="index.html"')
+      .replace(/<a href="\."(\s*>)/g, `<a href="${htmlFile}"$1`);
+
+    if (!htmlContent.includes('gitbook/search_index_inline.js')) {
+      htmlContent = htmlContent.replace(
+        '<script src="gitbook/boot.js"></script>',
+        '<script src="gitbook/search_index_inline.js"></script>\n    <script src="gitbook/boot.js"></script>'
+      );
+    }
+    fs.writeFileSync(htmlFilePath, htmlContent, 'utf8');
+  }
+  log(`Patched ${htmlPortalFiles.length} HTML pages + Lunr search index for seamless offline file:// browsing.`);
+
   // Stage 2: Compile Single-Source PDF Manual from the exact same Markdown files
   log('--- Stage 2: Compiling Single-Source PDF Manual ---');
   const marked = new Marked({
