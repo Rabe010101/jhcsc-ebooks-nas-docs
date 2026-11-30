@@ -39,8 +39,9 @@ Librarians can populate the catalog using two complementary workflows:
 ### Workflow B: Bulk Sync from NAS Storage
 When large batches of `.pdf` or `.epub` files are copied directly over SMB into `\\jhcsc-elib.local\nas_storage`:
 
-1. Open **Manage E-Books** and click **Sync from NAS**.
-2. The helper (`includes/nas_helper.php`) scans `/nas_storage`, extracts embedded metadata or cleans filenames into readable titles via `cleanBookTitleFromFilename()`, and registers unindexed files automatically.
+1. Copy the `.pdf` or `.epub` files directly into the flat root of `\\jhcsc-elib.local\nas_storage` (do **not** create course or campus subfolders inside `nas_storage`).
+2. Open **Manage E-Books** and click **Sync from NAS**.
+3. The helper (`includes/nas_helper.php`) scans `/nas_storage`, reads embedded PDF/EPUB subject metadata (or cleans filenames into readable titles via `cleanBookTitleFromFilename()`), and registers unindexed files automatically. If an imported file lacks embedded subject tags, edit its row in **Manage E-Books** to assign the proper Subject.
 
 > **Important:** Store all active `.pdf` and `.epub` files directly inside the unified `/nas_storage` share rather than creating deeply nested locked folders so `resolveEbookPhysicalPath()` resolves every book in under `1 ms`.
 

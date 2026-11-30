@@ -8,9 +8,9 @@ The **JHCSC E-Books** digital library portal gives students instant browser acce
 
 1. Open your browser and navigate to `http://<server-ip>/JHCSC_EBook_NAS/` (campus Wi-Fi/LAN) or `https://jhcsc-ebooks.site`.
 2. Click **Create an Account** (`register.php`) and supply your official student details:
-   * **Official School ID** (used as your unique sign-in identifier)
+   * **Official School ID** (enter your exact hyphenated JHCSC ID format, such as `2023-00412`, with no spaces; students sign in with their **School ID** rather than an email address)
    * **Full Name** (First Name, optional Middle Name, Last Name) and **Gender**
-   * **Campus**, **Academic Program (Course)**, and **Year Level**
+   * **Campus**, **Academic Program (Course)**, and **Year Level** (`1`–`2` for Master's programs; `1`–`4` for Bachelor's & `JD`)
    * **Account Password**
 3. Return to `index.php` and sign in using your **School ID** and password.
 
@@ -38,6 +38,7 @@ To read a full textbook, click **Borrow E-Book** on its catalog card:
 | **Active Loan Tracking** | View live countdown badges (e.g., `6d 23h left`) in **My Loans** (`student/loans.php`) |
 | **Automatic Expiration** | Loans automatically transition to `expired` once `expires_at` passes—no overdue penalties |
 | **Re-Borrowing** | Expired titles can be re-borrowed anytime directly from the catalog |
+| **Concurrent Loans & Returns** | Students may borrow multiple titles simultaneously; no manual "Return" button is needed because digital access does not lock copies from classmates and expires automatically after `7 days` |
 
 Below is the server-side logic (`includes/loan_helper.php`) enforcing the 7-day loan window:
 

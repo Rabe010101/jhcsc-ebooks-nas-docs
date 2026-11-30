@@ -63,9 +63,12 @@ define(
 
 ## 4. Optional Public HTTPS Domain Tunnel
 
-When remote off-campus access is required, start the isolated Apache tunnel listener (`127.0.0.1:8089`) and Cloudflare Tunnel (`cloudflared.exe`) using the bundled batch scripts:
+When remote off-campus access is required, run the bundled batch scripts located on the Layer 1 host Desktop (`C:\Users\<HostUser>\Desktop\`) to control the isolated Apache tunnel listener (`127.0.0.1:8089`) and Cloudflare Tunnel (`cloudflared.exe`):
 
 ```powershell
+# Navigate to host Desktop where tunnel control scripts are placed
+Set-Location "$env:USERPROFILE\Desktop"
+
 # Launch isolated Apache port 8089 + Cloudflare HTTPS tunnel
 .\Start-Public-Domain.bat
 

@@ -43,3 +43,4 @@ Use the links below to jump directly to the relevant module for your role:
 3. **[Student Digital Library Guide](student-guide.md)** — Register with your School ID, search subjects, save favorites, borrow e-books, and resume reading.
 4. **[Librarian & NAS Admin Guide](librarian-guide.md)** — Upload `.pdf`/`.epub` books, synchronize files from the NAS vault, manage subjects, and monitor active loans.
 5. **[Maintenance, Backup & Troubleshooting](maintenance-troubleshooting.md)** — Perform SQL backups, configure Mini PC power-loss recovery, and resolve NAS connectivity alerts.
+6. **[Maintenance Lifecycle & Changelog](release-maintenance-protocol.md)** — Follow our Git branch review workflow, release synchronization rules, and `v1.1.0` usability revision log.
