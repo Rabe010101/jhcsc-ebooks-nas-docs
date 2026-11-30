@@ -1,0 +1,17 @@
+{
+  "name": "jhcsc-ebooks-nas-docs",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Single-sourcing Markdown documentation repository for JHCSC_Ebooks_NAS (Web Portal + PDF Manual)",
+  "scripts": {
+    "serve": "honkit serve . dist/web-portal",
+    "build:web": "honkit build . dist/web-portal",
+    "build": "node scripts/build-pipeline.mjs"
+  },
+  "devDependencies": {
+    "highlight.js": "^11.11.1",
+    "honkit": "^6.1.4",
+    "marked": "^15.0.0"
+  }
+}

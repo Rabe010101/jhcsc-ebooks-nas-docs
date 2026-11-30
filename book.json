@@ -1,0 +1,22 @@
+{
+  "root": "./docs",
+  "title": "JHCSC E-Books & NAS System Manual",
+  "description": "Official System Administration and User Documentation for JHCSC_Ebooks_NAS",
+  "author": "Group Glitch Guardian (Oliveros, Rabe, Repe Jr.) — BSIT 4A",
+  "language": "en",
+  "styles": {
+    "website": "styles/website.css"
+  },
+  "plugins": [
+    "search",
+    "highlight",
+    "fontsettings"
+  ],
+  "pluginsConfig": {
+    "fontsettings": {
+      "theme": "white",
+      "family": "sans",
+      "size": 2
+    }
+  }
+}

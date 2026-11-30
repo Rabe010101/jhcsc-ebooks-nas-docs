@@ -1,0 +1,7 @@
+node_modules/
+_book/
+dist/
+Google_Drive_Upload_Package/
+*.log
+.DS_Store
+Thumbs.db
