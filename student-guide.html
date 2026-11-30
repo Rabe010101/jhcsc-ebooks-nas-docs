@@ -1,0 +1,386 @@
+
+<!DOCTYPE HTML>
+<html lang="en" >
+    <head>
+        <meta charset="UTF-8">
+        <title>Student Digital Library Guide · JHCSC E-Books & NAS System Manual (v1.1)</title>
+        <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+        <meta name="description" content="">
+        <meta name="generator" content="HonKit 8.1.0">
+        <meta name="author" content="Group Glitch Guardian (Oliveros, Rabe, Repe Jr.) — BSIT 4A">
+        
+        
+    
+    <link rel="stylesheet" href="gitbook/style.css">
+
+    
+            
+                
+                <link rel="stylesheet" href="gitbook/@honkit/honkit-plugin-search/search.css">
+                
+            
+                
+                <link rel="stylesheet" href="gitbook/@honkit/honkit-plugin-highlight/website.css">
+                
+            
+        
+
+    
+
+    
+        
+        <link rel="stylesheet" href="styles/website.css">
+        
+    
+
+        
+    
+    
+    <meta name="HandheldFriendly" content="true"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+    <link rel="apple-touch-icon-precomposed" sizes="152x152" href="gitbook/images/apple-touch-icon-precomposed-152.png">
+    <link rel="shortcut icon" href="gitbook/images/favicon.ico" type="image/x-icon">
+
+    
+    <link rel="next" href="librarian-guide.html" />
+    
+    
+    <link rel="prev" href="installation.html" />
+    
+
+    </head>
+    <body>
+        
+<div class="book honkit-cloak font-size-2 font-family-1">
+    <div class="book-summary">
+        
+            
+<div id="book-search-input" role="search">
+    <input type="text" placeholder="Type to search" />
+</div>
+
+            
+                <nav role="navigation">
+                
+
+
+<ul class="summary">
+    
+    
+
+    
+
+    
+        
+        <li class="header">Getting Started</li>
+        
+        
+    
+        <li class="chapter " data-level="1.1" data-path="index.html">
+            
+                <a href="index.html">
+            
+                    
+                    System Overview
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.2" data-path="architecture.html">
+            
+                <a href="architecture.html">
+            
+                    
+                    System Architecture & Schema
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.3" data-path="installation.html">
+            
+                <a href="installation.html">
+            
+                    
+                    Installation & Configuration
+            
+                </a>
+            
+
+            
+        </li>
+    
+
+    
+        
+        <li class="header">User & Admin Guides</li>
+        
+        
+    
+        <li class="chapter active" data-level="2.1" data-path="student-guide.html">
+            
+                <a href="student-guide.html">
+            
+                    
+                    Student Digital Library Guide
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="2.2" data-path="librarian-guide.html">
+            
+                <a href="librarian-guide.html">
+            
+                    
+                    Librarian & NAS Admin Guide
+            
+                </a>
+            
+
+            
+        </li>
+    
+
+    
+        
+        <li class="header">Operations & Support</li>
+        
+        
+    
+        <li class="chapter " data-level="3.1" data-path="maintenance-troubleshooting.html">
+            
+                <a href="maintenance-troubleshooting.html">
+            
+                    
+                    Maintenance, Backup & Troubleshooting
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="3.2" data-path="release-maintenance-protocol.html">
+            
+                <a href="release-maintenance-protocol.html">
+            
+                    
+                    Maintenance Lifecycle & Changelog
+            
+                </a>
+            
+
+            
+        </li>
+    
+
+    
+
+    <li class="divider"></li>
+
+    <li>
+        <a href="https://github.com/honkit/honkit" target="blank" class="gitbook-link">
+            Published with HonKit
+        </a>
+    </li>
+</ul>
+
+
+                </nav>
+            
+        
+    </div>
+
+    <div class="book-body">
+        
+            <div class="body-inner">
+                
+                    
+
+<div class="book-header" role="navigation">
+    
+
+    <!-- Title -->
+    <h1>
+        <i class="fa fa-circle-o-notch fa-spin"></i>
+        <a href="student-guide.html" >Student Digital Library Guide</a>
+    </h1>
+</div>
+
+
+
+
+                    <div class="page-wrapper" tabindex="-1" role="main">
+                        <div class="page-inner">
+                            
+<div id="book-search-results">
+    <div class="search-noresults">
+    
+                                <section class="normal markdown-section">
+                                
+                                <h1 id="student-digital-library-guide">Student Digital Library Guide</h1>
+<p>The <strong>JHCSC E-Books</strong> digital library portal gives students instant browser access to academic textbooks, Filipiniana collections, and Open Access Resources across all campuses.</p>
+<hr>
+<h2 id="1-creating-an-account--signing-in">1. Creating an Account &amp; Signing In</h2>
+<ol>
+<li>Open your browser and navigate to <code>http://&lt;server-ip&gt;/JHCSC_EBook_NAS/</code> (campus Wi-Fi/LAN) or <code>https://jhcsc-ebooks.site</code>.</li>
+<li>Click <strong>Create an Account</strong> (<code>register.php</code>) and supply your official student details:<ul>
+<li><strong>Official School ID</strong> (enter your exact hyphenated JHCSC ID format, such as <code>2023-00412</code>, with no spaces; students sign in with their <strong>School ID</strong> rather than an email address)</li>
+<li><strong>Full Name</strong> (First Name, optional Middle Name, Last Name) and <strong>Gender</strong></li>
+<li><strong>Campus</strong>, <strong>Academic Program (Course)</strong>, and <strong>Year Level</strong> (<code>1</code>–<code>2</code> for Master's programs; <code>1</code>–<code>4</code> for Bachelor's &amp; <code>JD</code>)</li>
+<li><strong>Account Password</strong></li>
+</ul>
+</li>
+<li>Return to <code>index.php</code> and sign in using your <strong>School ID</strong> and password.</li>
+</ol>
+<blockquote>
+<p><strong>Note:</strong> Your <strong>Campus</strong> selection dynamically filters the <strong>Course</strong> dropdown so only programs offered at your campus are selectable (see the campus table in <a href="index.html">System Overview</a>).</p>
+</blockquote>
+<hr>
+<h2 id="2-browsing-catalog--saving-favorites">2. Browsing Catalog &amp; Saving Favorites</h2>
+<p>Once signed in, you land on <strong>Digital Library Browse</strong> (<code>student/browse.php</code>):</p>
+<ul>
+<li><strong>Keyword Search:</strong> Search instantaneously by book title, author, publisher, or subject keyword.</li>
+<li><strong>Subject Filter:</strong> Filter across the 34 curated subject categories (such as <em>Information Technology</em>, <em>Nursing</em>, <em>Hospitality Management</em>, and <em>Filipiniana</em>).</li>
+<li><strong>Favorites (<code>student/favorites.php</code>):</strong> Click the <strong>Heart / Favorite</strong> icon on any book card to bookmark references in your personal reading list for quick future access.</li>
+</ul>
+<hr>
+<h2 id="3-borrowing-e-books-7-day-timed-digital-loans">3. Borrowing E-Books (7-Day Timed Digital Loans)</h2>
+<p>To read a full textbook, click <strong>Borrow E-Book</strong> on its catalog card:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">Loan Parameter</th>
+<th style="text-align:left">System Rule</th>
+</tr>
+</thead>
+<tbody><tr>
+<td style="text-align:left"><strong>Standard Loan Period</strong></td>
+<td style="text-align:left">Fixed <code>7 days</code> (<code>168 hours</code>) from the moment of borrowing</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Active Loan Tracking</strong></td>
+<td style="text-align:left">View live countdown badges (e.g., <code>6d 23h left</code>) in <strong>My Loans</strong> (<code>student/loans.php</code>)</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Automatic Expiration</strong></td>
+<td style="text-align:left">Loans automatically transition to <code>expired</code> once <code>expires_at</code> passes—no overdue penalties</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Re-Borrowing</strong></td>
+<td style="text-align:left">Expired titles can be re-borrowed anytime directly from the catalog</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Concurrent Loans &amp; Returns</strong></td>
+<td style="text-align:left">Students may borrow multiple titles simultaneously; no manual "Return" button is needed because digital access does not lock copies from classmates and expires automatically after <code>7 days</code></td>
+</tr>
+</tbody></table>
+<p>Below is the server-side logic (<code>includes/loan_helper.php</code>) enforcing the 7-day loan window:</p>
+<pre><code class="lang-php"><span class="hljs-function"><span class="hljs-keyword">function</span> <span class="hljs-title">borrowEbook</span>(<span class="hljs-params">PDO <span class="hljs-variable">$pdo</span>, <span class="hljs-keyword">int</span> <span class="hljs-variable">$studentId</span>, <span class="hljs-keyword">int</span> <span class="hljs-variable">$ebookId</span>, <span class="hljs-keyword">int</span> <span class="hljs-variable">$days</span> = <span class="hljs-number">7</span></span>): <span class="hljs-title">int</span> </span>{
+    <span class="hljs-title function_ invoke__">expireOverdueLoans</span>(<span class="hljs-variable">$pdo</span>);
+    <span class="hljs-variable">$days</span> = <span class="hljs-number">7</span>; <span class="hljs-comment">// Fixed 1-week digital borrowing policy</span>
+
+    <span class="hljs-variable">$ins</span> = <span class="hljs-variable">$pdo</span>-&gt;<span class="hljs-title function_ invoke__">prepare</span>(<span class="hljs-string">"
+        INSERT INTO ebook_loans (student_id, ebook_id, borrowed_at, expires_at, status)
+        VALUES (?, ?, NOW(), DATE_ADD(NOW(), INTERVAL ? DAY), 'active')
+    "</span>);
+    <span class="hljs-variable">$ins</span>-&gt;<span class="hljs-title function_ invoke__">execute</span>([<span class="hljs-variable">$studentId</span>, <span class="hljs-variable">$ebookId</span>, <span class="hljs-variable">$days</span>]);
+    <span class="hljs-keyword">return</span> (<span class="hljs-keyword">int</span>) <span class="hljs-variable">$pdo</span>-&gt;<span class="hljs-title function_ invoke__">lastInsertId</span>();
+}
+</code></pre>
+<hr>
+<h2 id="4-reading-pdf--epub-books-with-auto-bookmark">4. Reading <code>.pdf</code> &amp; <code>.epub</code> Books with Auto-Bookmark</h2>
+<p>Click <strong>Read Now</strong> on any active loan to launch the built-in <strong>E-Book Reader</strong> (<code>student/reader.php</code>):</p>
+<ol>
+<li><strong>Streaming Security:</strong> Pages stream securely through <code>student/stream.php</code> after verifying an active loan in <code>ebook_loans</code>.</li>
+<li><strong>Automatic Page Resume:</strong> Every page turn updates <code>reading_logs.last_page</code> so reopening a book automatically resumes at the exact page where you left off.</li>
+<li><strong>Format Support:</strong> Both paginated <code>.pdf</code> textbooks and reflowable <code>.epub</code> publications render natively in mobile and desktop browsers.</li>
+</ol>
+<blockquote>
+<p><strong>Tip:</strong> If you encounter a <em>"Storage Temporarily Unavailable"</em> screen while opening a book, the campus NAS vault may be undergoing maintenance. Contact your campus librarian or review <a href="maintenance-troubleshooting.html#3-storage-unavailable-fault">Maintenance &amp; Troubleshooting</a>.</p>
+</blockquote>
+
+                                
+                                </section>
+                            
+    </div>
+    <div class="search-results">
+        <div class="has-results">
+            
+            <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+            <ul class="search-results-list"></ul>
+            
+        </div>
+        <div class="no-results">
+            
+            <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+            
+        </div>
+    </div>
+</div>
+
+                        </div>
+                    </div>
+                
+            </div>
+
+            
+                
+                <a href="installation.html" class="navigation navigation-prev " aria-label="Previous page: Installation & Configuration">
+                    <i class="fa fa-angle-left"></i>
+                </a>
+                
+                
+                <a href="librarian-guide.html" class="navigation navigation-next " aria-label="Next page: Librarian & NAS Admin Guide">
+                    <i class="fa fa-angle-right"></i>
+                </a>
+                
+            
+        
+    </div>
+
+    
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"Student Digital Library Guide","level":"2.1","depth":1,"next":{"title":"Librarian & NAS Admin Guide","level":"2.2","depth":1,"path":"librarian-guide.md","ref":"librarian-guide.md","articles":[]},"previous":{"title":"Installation & Configuration","level":"1.3","depth":1,"path":"installation.md","ref":"installation.md","articles":[]},"dir":"ltr"},"config":{"plugins":["search","highlight","fontsettings"],"root":"./docs","styles":{"website":"styles/website.css"},"pluginsConfig":{"fontsettings":{"theme":"white","family":"sans","size":2},"search":{},"highlight":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"Group Glitch Guardian (Oliveros, Rabe, Repe Jr.) — BSIT 4A","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"JHCSC E-Books & NAS System Manual (v1.1)","language":"en","gitbook":"*","description":"Official System Administration, Usability-Tested User Guide, and Maintenance Lifecycle Documentation for JHCSC_Ebooks_NAS"},"file":{"path":"student-guide.md","mtime":"2026-11-30T16:19:05.484Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-11-30T16:19:37.554Z"},"basePath":".","book":{"language":""}}</script>
+</div>
+
+        
+    <noscript>
+        <link rel="stylesheet" href="gitbook/noscript.css">
+    </noscript>
+    
+    <script src="gitbook/search_index_inline.js"></script>
+    <script src="gitbook/boot.js"></script>
+    
+    <script src="gitbook/gitbook.js" defer></script>
+    <script src="gitbook/theme.js" defer></script>
+    
+        
+        <script src="gitbook/@honkit/honkit-plugin-search/search-engine.js" defer></script>
+        
+    
+        
+        <script src="gitbook/@honkit/honkit-plugin-search/search.js" defer></script>
+        
+    
+        
+        <script src="gitbook/@honkit/honkit-plugin-lunr/lunr.min.js" defer></script>
+        
+    
+        
+        <script src="gitbook/@honkit/honkit-plugin-lunr/search-lunr.js" defer></script>
+        
+    
+
+    </body>
+</html>
+

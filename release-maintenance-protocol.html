@@ -1,0 +1,362 @@
+
+<!DOCTYPE HTML>
+<html lang="en" >
+    <head>
+        <meta charset="UTF-8">
+        <title>Maintenance Lifecycle & Changelog · JHCSC E-Books & NAS System Manual (v1.1)</title>
+        <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+        <meta name="description" content="">
+        <meta name="generator" content="HonKit 8.1.0">
+        <meta name="author" content="Group Glitch Guardian (Oliveros, Rabe, Repe Jr.) — BSIT 4A">
+        
+        
+    
+    <link rel="stylesheet" href="gitbook/style.css">
+
+    
+            
+                
+                <link rel="stylesheet" href="gitbook/@honkit/honkit-plugin-search/search.css">
+                
+            
+                
+                <link rel="stylesheet" href="gitbook/@honkit/honkit-plugin-highlight/website.css">
+                
+            
+        
+
+    
+
+    
+        
+        <link rel="stylesheet" href="styles/website.css">
+        
+    
+
+        
+    
+    
+    <meta name="HandheldFriendly" content="true"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+    <link rel="apple-touch-icon-precomposed" sizes="152x152" href="gitbook/images/apple-touch-icon-precomposed-152.png">
+    <link rel="shortcut icon" href="gitbook/images/favicon.ico" type="image/x-icon">
+
+    
+    
+    <link rel="prev" href="maintenance-troubleshooting.html" />
+    
+
+    </head>
+    <body>
+        
+<div class="book honkit-cloak font-size-2 font-family-1">
+    <div class="book-summary">
+        
+            
+<div id="book-search-input" role="search">
+    <input type="text" placeholder="Type to search" />
+</div>
+
+            
+                <nav role="navigation">
+                
+
+
+<ul class="summary">
+    
+    
+
+    
+
+    
+        
+        <li class="header">Getting Started</li>
+        
+        
+    
+        <li class="chapter " data-level="1.1" data-path="index.html">
+            
+                <a href="index.html">
+            
+                    
+                    System Overview
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.2" data-path="architecture.html">
+            
+                <a href="architecture.html">
+            
+                    
+                    System Architecture & Schema
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.3" data-path="installation.html">
+            
+                <a href="installation.html">
+            
+                    
+                    Installation & Configuration
+            
+                </a>
+            
+
+            
+        </li>
+    
+
+    
+        
+        <li class="header">User & Admin Guides</li>
+        
+        
+    
+        <li class="chapter " data-level="2.1" data-path="student-guide.html">
+            
+                <a href="student-guide.html">
+            
+                    
+                    Student Digital Library Guide
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="2.2" data-path="librarian-guide.html">
+            
+                <a href="librarian-guide.html">
+            
+                    
+                    Librarian & NAS Admin Guide
+            
+                </a>
+            
+
+            
+        </li>
+    
+
+    
+        
+        <li class="header">Operations & Support</li>
+        
+        
+    
+        <li class="chapter " data-level="3.1" data-path="maintenance-troubleshooting.html">
+            
+                <a href="maintenance-troubleshooting.html">
+            
+                    
+                    Maintenance, Backup & Troubleshooting
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter active" data-level="3.2" data-path="release-maintenance-protocol.html">
+            
+                <a href="release-maintenance-protocol.html">
+            
+                    
+                    Maintenance Lifecycle & Changelog
+            
+                </a>
+            
+
+            
+        </li>
+    
+
+    
+
+    <li class="divider"></li>
+
+    <li>
+        <a href="https://github.com/honkit/honkit" target="blank" class="gitbook-link">
+            Published with HonKit
+        </a>
+    </li>
+</ul>
+
+
+                </nav>
+            
+        
+    </div>
+
+    <div class="book-body">
+        
+            <div class="body-inner">
+                
+                    
+
+<div class="book-header" role="navigation">
+    
+
+    <!-- Title -->
+    <h1>
+        <i class="fa fa-circle-o-notch fa-spin"></i>
+        <a href="release-maintenance-protocol.html" >Maintenance Lifecycle & Changelog</a>
+    </h1>
+</div>
+
+
+
+
+                    <div class="page-wrapper" tabindex="-1" role="main">
+                        <div class="page-inner">
+                            
+<div id="book-search-results">
+    <div class="search-noresults">
+    
+                                <section class="normal markdown-section">
+                                
+                                <h1 id="maintenance-lifecycle--release-synchronization-protocol">Maintenance Lifecycle &amp; Release Synchronization Protocol</h1>
+<p>To keep the <strong>JHCSC E-Books</strong> (<code>JHCSC_Ebooks_NAS</code>) documentation accurate alongside ongoing PHP, MySQL, and OpenMediaVault infrastructure updates, <strong>Group Glitch Guardian</strong> enforces a release-synchronized Git maintenance protocol.</p>
+<hr>
+<h2 id="1-software-to-documentation-synchronization-policy">1. Software-to-Documentation Synchronization Policy</h2>
+<p>Every code change or server configuration update in <code>JHCSC_EBook_NAS</code> must trigger a matching documentation check before release:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">Software Change Type</th>
+<th style="text-align:left">Example in <code>JHCSC_Ebooks_NAS</code></th>
+<th style="text-align:left">Required Documentation Action</th>
+<th style="text-align:left">Version Bump</th>
+</tr>
+</thead>
+<tbody><tr>
+<td style="text-align:left"><strong>Major Architecture / Schema Change</strong></td>
+<td style="text-align:left">Adding new database tables or changing NAS share topology</td>
+<td style="text-align:left">Update <a href="architecture.html">System Architecture &amp; Schema</a> and <a href="installation.html">Installation &amp; Configuration</a></td>
+<td style="text-align:left"><code>MAJOR</code> (<code>v2.0.0</code>)</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Feature Update / Usability Revision</strong></td>
+<td style="text-align:left">New student filter, subject prefix workflow, or usability test fixes</td>
+<td style="text-align:left">Update affected role guide (<a href="student-guide.html">Student Guide</a> / <a href="librarian-guide.html">Librarian Guide</a>)</td>
+<td style="text-align:left"><code>MINOR</code> (<code>v1.1.0</code>)</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Bug Patch / Hotfix / Typo Fix</strong></td>
+<td style="text-align:left">Adjusting SMB port <code>445</code> probe timeout or fixing a command path</td>
+<td style="text-align:left">Patch <a href="maintenance-troubleshooting.html">Maintenance, Backup &amp; Troubleshooting</a></td>
+<td style="text-align:left"><code>PATCH</code> (<code>v1.1.1</code>)</td>
+</tr>
+</tbody></table>
+<hr>
+<h2 id="2-branch-based-git-revision--peer-review-workflow">2. Branch-Based Git Revision &amp; Peer-Review Workflow</h2>
+<p>Authors never edit the <code>main</code> branch directly or create duplicate files like <code>Manual_v2_final.docx</code>. All updates follow four mandatory steps:</p>
+<ol>
+<li><strong>Create a Scoped Feature/Fix Branch:</strong><pre><code class="lang-bash">git checkout main
+git pull origin main
+git checkout -b docs/usability-fixes-v1.1
+</code></pre>
+</li>
+<li><strong>Implement Revisions &amp; Local Verification:</strong> Edit the target <code>.md</code> chapters in <code>docs/</code>, run <code>npm.cmd run build</code>, and run <code>node scripts/verify-site.mjs</code> to confirm zero broken links.</li>
+<li><strong>Peer Review &amp; Pull Request (PR) Validation:</strong> Push the branch (<code>git push -u origin docs/usability-fixes-v1.1</code>) and open a Pull Request. At least one fellow group member verifies command accuracy against the live XAMPP/NAS environment before approving.</li>
+<li><strong>Merge, Tag &amp; Dual-Format Rebuild:</strong> Merge into <code>main</code> (<code>--no-ff</code>), tag the release (<code>git tag -a v1.1.0</code>), and export the synchronized HTML Web Portal and PDF Manual.</li>
+</ol>
+<blockquote>
+<p><strong>Important:</strong> Documentation Pull Requests cannot be merged until both the static web portal (<code>dist/web-portal/</code>) and the compiled PDF (<code>dist/pdf/</code>) build with <code>Exit Code 0</code>.</p>
+</blockquote>
+<hr>
+<h2 id="3-documentation-release-changelog">3. Documentation Release Changelog</h2>
+<h3 id="v110--usability-testing--maintenance-lifecycle-update-november-30-2026"><code>v1.1.0</code> — Usability Testing &amp; Maintenance Lifecycle Update <em>(November 30, 2026)</em></h3>
+<ul>
+<li><strong>Resolved <code>FP-01</code> (<a href="student-guide.html">Student Digital Library Guide</a>):</strong> Added explicit JHCSC School ID format examples (<code>2023-00412</code>), clarified why School ID replaces email login, and listed inline year-level limits.</li>
+<li><strong>Resolved <code>FP-02</code> (<a href="student-guide.html">Student Digital Library Guide</a>):</strong> Clarified that concurrent active e-book loans are supported and manual early returns are unnecessary under the 7-day auto-expiration rule.</li>
+<li><strong>Resolved <code>FP-03</code> (<a href="librarian-guide.html">Librarian &amp; NAS Admin Guide</a>):</strong> Added flat <code>/nas_storage</code> placement rule warning against nested course subfolders and documented subject reassignment for unindexed PDFs.</li>
+<li><strong>Resolved <code>FP-04</code> (<a href="installation.html">Installation &amp; Configuration</a> &amp; <a href="maintenance-troubleshooting.html">Maintenance, Backup &amp; Troubleshooting</a>):</strong> Added exact Windows host Desktop path for <code>Start-Public-Domain.bat</code> and exact PowerShell cache cleanup command (<code>Remove-Item "$env:TEMP\jhcsc_nas_host_ip.cache"</code>).</li>
+<li><strong>Added Lifecycle Governance:</strong> Introduced this chapter (<code>docs/release-maintenance-protocol.md</code>) to synchronize future software patches with manual releases.</li>
+</ul>
+<h3 id="v100--initial-single-source-release-november-30-2026"><code>v1.0.0</code> — Initial Single-Source Release <em>(November 30, 2026)</em></h3>
+<ul>
+<li>Initial 6-chapter modular Markdown manual compiled into HonKit HTML web portal and 15-page PDF manual (Activity 05 baseline).</li>
+</ul>
+
+                                
+                                </section>
+                            
+    </div>
+    <div class="search-results">
+        <div class="has-results">
+            
+            <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+            <ul class="search-results-list"></ul>
+            
+        </div>
+        <div class="no-results">
+            
+            <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+            
+        </div>
+    </div>
+</div>
+
+                        </div>
+                    </div>
+                
+            </div>
+
+            
+                
+                <a href="maintenance-troubleshooting.html" class="navigation navigation-prev navigation-unique" aria-label="Previous page: Maintenance, Backup & Troubleshooting">
+                    <i class="fa fa-angle-left"></i>
+                </a>
+                
+                
+            
+        
+    </div>
+
+    
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"Maintenance Lifecycle & Changelog","level":"3.2","depth":1,"previous":{"title":"Maintenance, Backup & Troubleshooting","level":"3.1","depth":1,"path":"maintenance-troubleshooting.md","ref":"maintenance-troubleshooting.md","articles":[]},"dir":"ltr"},"config":{"plugins":["search","highlight","fontsettings"],"root":"./docs","styles":{"website":"styles/website.css"},"pluginsConfig":{"fontsettings":{"theme":"white","family":"sans","size":2},"search":{},"highlight":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"Group Glitch Guardian (Oliveros, Rabe, Repe Jr.) — BSIT 4A","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"JHCSC E-Books & NAS System Manual (v1.1)","language":"en","gitbook":"*","description":"Official System Administration, Usability-Tested User Guide, and Maintenance Lifecycle Documentation for JHCSC_Ebooks_NAS"},"file":{"path":"release-maintenance-protocol.md","mtime":"2026-11-30T16:19:05.482Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-11-30T16:19:37.554Z"},"basePath":".","book":{"language":""}}</script>
+</div>
+
+        
+    <noscript>
+        <link rel="stylesheet" href="gitbook/noscript.css">
+    </noscript>
+    
+    <script src="gitbook/search_index_inline.js"></script>
+    <script src="gitbook/boot.js"></script>
+    
+    <script src="gitbook/gitbook.js" defer></script>
+    <script src="gitbook/theme.js" defer></script>
+    
+        
+        <script src="gitbook/@honkit/honkit-plugin-search/search-engine.js" defer></script>
+        
+    
+        
+        <script src="gitbook/@honkit/honkit-plugin-search/search.js" defer></script>
+        
+    
+        
+        <script src="gitbook/@honkit/honkit-plugin-lunr/lunr.min.js" defer></script>
+        
+    
+        
+        <script src="gitbook/@honkit/honkit-plugin-lunr/search-lunr.js" defer></script>
+        
+    
+
+    </body>
+</html>
+

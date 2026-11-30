@@ -1,0 +1,380 @@
+
+<!DOCTYPE HTML>
+<html lang="en" >
+    <head>
+        <meta charset="UTF-8">
+        <title>Maintenance, Backup & Troubleshooting · JHCSC E-Books & NAS System Manual (v1.1)</title>
+        <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+        <meta name="description" content="">
+        <meta name="generator" content="HonKit 8.1.0">
+        <meta name="author" content="Group Glitch Guardian (Oliveros, Rabe, Repe Jr.) — BSIT 4A">
+        
+        
+    
+    <link rel="stylesheet" href="gitbook/style.css">
+
+    
+            
+                
+                <link rel="stylesheet" href="gitbook/@honkit/honkit-plugin-search/search.css">
+                
+            
+                
+                <link rel="stylesheet" href="gitbook/@honkit/honkit-plugin-highlight/website.css">
+                
+            
+        
+
+    
+
+    
+        
+        <link rel="stylesheet" href="styles/website.css">
+        
+    
+
+        
+    
+    
+    <meta name="HandheldFriendly" content="true"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+    <link rel="apple-touch-icon-precomposed" sizes="152x152" href="gitbook/images/apple-touch-icon-precomposed-152.png">
+    <link rel="shortcut icon" href="gitbook/images/favicon.ico" type="image/x-icon">
+
+    
+    <link rel="next" href="release-maintenance-protocol.html" />
+    
+    
+    <link rel="prev" href="librarian-guide.html" />
+    
+
+    </head>
+    <body>
+        
+<div class="book honkit-cloak font-size-2 font-family-1">
+    <div class="book-summary">
+        
+            
+<div id="book-search-input" role="search">
+    <input type="text" placeholder="Type to search" />
+</div>
+
+            
+                <nav role="navigation">
+                
+
+
+<ul class="summary">
+    
+    
+
+    
+
+    
+        
+        <li class="header">Getting Started</li>
+        
+        
+    
+        <li class="chapter " data-level="1.1" data-path="index.html">
+            
+                <a href="index.html">
+            
+                    
+                    System Overview
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.2" data-path="architecture.html">
+            
+                <a href="architecture.html">
+            
+                    
+                    System Architecture & Schema
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.3" data-path="installation.html">
+            
+                <a href="installation.html">
+            
+                    
+                    Installation & Configuration
+            
+                </a>
+            
+
+            
+        </li>
+    
+
+    
+        
+        <li class="header">User & Admin Guides</li>
+        
+        
+    
+        <li class="chapter " data-level="2.1" data-path="student-guide.html">
+            
+                <a href="student-guide.html">
+            
+                    
+                    Student Digital Library Guide
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="2.2" data-path="librarian-guide.html">
+            
+                <a href="librarian-guide.html">
+            
+                    
+                    Librarian & NAS Admin Guide
+            
+                </a>
+            
+
+            
+        </li>
+    
+
+    
+        
+        <li class="header">Operations & Support</li>
+        
+        
+    
+        <li class="chapter active" data-level="3.1" data-path="maintenance-troubleshooting.html">
+            
+                <a href="maintenance-troubleshooting.html">
+            
+                    
+                    Maintenance, Backup & Troubleshooting
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="3.2" data-path="release-maintenance-protocol.html">
+            
+                <a href="release-maintenance-protocol.html">
+            
+                    
+                    Maintenance Lifecycle & Changelog
+            
+                </a>
+            
+
+            
+        </li>
+    
+
+    
+
+    <li class="divider"></li>
+
+    <li>
+        <a href="https://github.com/honkit/honkit" target="blank" class="gitbook-link">
+            Published with HonKit
+        </a>
+    </li>
+</ul>
+
+
+                </nav>
+            
+        
+    </div>
+
+    <div class="book-body">
+        
+            <div class="body-inner">
+                
+                    
+
+<div class="book-header" role="navigation">
+    
+
+    <!-- Title -->
+    <h1>
+        <i class="fa fa-circle-o-notch fa-spin"></i>
+        <a href="maintenance-troubleshooting.html" >Maintenance, Backup & Troubleshooting</a>
+    </h1>
+</div>
+
+
+
+
+                    <div class="page-wrapper" tabindex="-1" role="main">
+                        <div class="page-inner">
+                            
+<div id="book-search-results">
+    <div class="search-noresults">
+    
+                                <section class="normal markdown-section">
+                                
+                                <h1 id="system-maintenance-backup--troubleshooting">System Maintenance, Backup &amp; Troubleshooting</h1>
+<p>Routine maintenance ensures uninterrupted access to both the <strong>Layer 1 MySQL <code>nas</code> database</strong> and the <strong>Layer 2 OpenMediaVault NAS appliance</strong>.</p>
+<hr>
+<h2 id="1-routine-database--nas-vault-backups">1. Routine Database &amp; NAS Vault Backups</h2>
+<h3 id="exporting-a-full-utf8mb4-sql-backup">Exporting a Full <code>utf8mb4</code> SQL Backup</h3>
+<p>Run <code>mysqldump</code> weekly (or before any schema update) on the Layer 1 XAMPP server:</p>
+<pre><code class="lang-powershell"><span class="hljs-variable">$timestamp</span> = <span class="hljs-built_in">Get-Date</span> <span class="hljs-literal">-Format</span> <span class="hljs-string">"yyyy-MM-dd_HHmm"</span>
+C:\xampp\mysql\bin\mysqldump.exe <span class="hljs-literal">-u</span> root <span class="hljs-literal">--default-character-set</span>=utf8mb4 <span class="hljs-literal">--routines</span> <span class="hljs-literal">--triggers</span> nas &gt; <span class="hljs-string">"C:\Backups\nas_backup_<span class="hljs-variable">$timestamp</span>.sql"</span>
+</code></pre>
+<h3 id="backing-up-the-physical-nas-e-book-vault">Backing Up the Physical NAS E-Book Vault</h3>
+<p>Mirror <code>/nas_storage</code> from the OpenMediaVault Mini PC to an external backup drive using <code>robocopy</code>:</p>
+<pre><code class="lang-powershell">robocopy <span class="hljs-string">"\\jhcsc-elib.local\nas_storage"</span> <span class="hljs-string">"D:\JHCSC_NAS_Vault_Backup"</span> *.pdf *.epub /MIR /<span class="hljs-built_in">R</span>:<span class="hljs-number">2</span> /W:<span class="hljs-number">2</span>
+</code></pre>
+<blockquote>
+<p><strong>Warning:</strong> Never run <code>robocopy /MIR</code> in the reverse direction from an empty local folder, as <code>/MIR</code> mirrors deletions onto the destination path.</p>
+</blockquote>
+<hr>
+<h2 id="2-mini-pc-power-loss-auto-recovery-bios">2. Mini PC Power-Loss Auto-Recovery (BIOS)</h2>
+<p>Because campus power fluctuations can interrupt headless servers, configure the OpenMediaVault Mini PC (<code>OORTO AMD A6</code>) to boot automatically when AC electricity returns:</p>
+<ol>
+<li>Press <code>DEL</code> or <code>F2</code> during Mini PC startup to enter BIOS Setup.</li>
+<li>Navigate to <strong>Chipset / South Bridge</strong> -&gt; <strong>Restore AC Power Loss</strong> (or <strong>State After G3</strong>).</li>
+<li>Change the setting to <strong>Power On</strong> (<em>Always On</em>), save changes (<code>F10</code>), and test by unplugging and reconnecting AC power.</li>
+</ol>
+<hr>
+<h2 id="3-storage-unavailable-fault">3. Storage Unavailable Fault</h2>
+<p>When a user or librarian sees the <strong>Storage Unavailable</strong> (<code>storage_unavailable.php</code>) screen, <code>checkNasStorageOnline()</code> detected that TCP port <code>445</code> on the NAS appliance did not respond within <code>350 ms</code>.</p>
+<h3 id="diagnostic-checklist">Diagnostic Checklist</h3>
+<ol>
+<li><strong>Check Physical Power &amp; LAN LED:</strong> Confirm the Mini PC NAS is powered on and its Ethernet link light (<code>enp1s0</code>) is blinking on the router/switch.</li>
+<li><strong>Test mDNS &amp; SMB Reachability:</strong> Run the following PowerShell diagnostics from the XAMPP host:<pre><code class="lang-powershell"><span class="hljs-built_in">Resolve-DnsName</span> jhcsc<span class="hljs-literal">-elib</span>.local
+<span class="hljs-built_in">Test-NetConnection</span> <span class="hljs-literal">-ComputerName</span> jhcsc<span class="hljs-literal">-elib</span>.local <span class="hljs-literal">-Port</span> <span class="hljs-number">445</span>
+</code></pre>
+</li>
+<li><strong>Clear Stale Cached IP (If Router Changed):</strong> Run the following PowerShell command on the XAMPP server to delete the cached IPv4 file (<code>%TEMP%\jhcsc_nas_host_ip.cache</code>) so <code>resolvePhysicalNasHost()</code> refreshes its mDNS lookup immediately:<pre><code class="lang-powershell"><span class="hljs-built_in">Remove-Item</span> <span class="hljs-string">"<span class="hljs-variable">$env:TEMP</span>\jhcsc_nas_host_ip.cache"</span> <span class="hljs-literal">-Force</span> <span class="hljs-literal">-ErrorAction</span> SilentlyContinue
+</code></pre>
+</li>
+<li><strong>Verify OpenMediaVault SMB Service:</strong> Open the OpenMediaVault workbench (<code>http://jhcsc-elib.local:8081</code>), go to <strong>Services -&gt; SMB/CIFS</strong>, and confirm <code>nas_storage</code> is enabled.</li>
+</ol>
+<hr>
+<h2 id="4-common-troubleshooting-reference">4. Common Troubleshooting Reference</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">Symptom / Error</th>
+<th style="text-align:left">Likely Root Cause</th>
+<th style="text-align:left">Resolution</th>
+</tr>
+</thead>
+<tbody><tr>
+<td style="text-align:left"><strong><code>Storage Unavailable</code> banner on Reader</strong></td>
+<td style="text-align:left">NAS Mini PC powered off, unplugged Ethernet cable, or blocked TCP port <code>445</code>.</td>
+<td style="text-align:left">Run the <a href="#3-storage-unavailable-fault">Storage Unavailable Fault</a> checklist above.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Database connection error (<code>SQLSTATE[HY000] [2002]</code>)</strong></td>
+<td style="text-align:left">MariaDB/MySQL service stopped in XAMPP Control Panel.</td>
+<td style="text-align:left">Start <strong>MySQL</strong> in XAMPP and verify port <code>3306</code> is free.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Newly copied PDFs missing from catalog</strong></td>
+<td style="text-align:left">Files copied via SMB have not been indexed in the <code>ebooks</code> table yet.</td>
+<td style="text-align:left">Sign in to <a href="librarian-guide.html">Librarian &amp; NAS Admin Guide</a> and click <strong>Sync from NAS</strong>.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Public domain <code>jhcsc-ebooks.site</code> unreachable</strong></td>
+<td style="text-align:left">Cloudflare tunnel or Apache port <code>8089</code> listener is stopped.</td>
+<td style="text-align:left">Re-run <code>Start-Public-Domain.bat</code> on the Layer 1 host.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Garbled characters in Filipino book titles</strong></td>
+<td style="text-align:left">SQL dump imported without <code>utf8mb4</code> character set flag.</td>
+<td style="text-align:left">Re-import using <code>--default-character-set=utf8mb4</code> as shown in <a href="installation.html">Installation &amp; Configuration</a>.</td>
+</tr>
+</tbody></table>
+
+                                
+                                </section>
+                            
+    </div>
+    <div class="search-results">
+        <div class="has-results">
+            
+            <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+            <ul class="search-results-list"></ul>
+            
+        </div>
+        <div class="no-results">
+            
+            <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+            
+        </div>
+    </div>
+</div>
+
+                        </div>
+                    </div>
+                
+            </div>
+
+            
+                
+                <a href="librarian-guide.html" class="navigation navigation-prev " aria-label="Previous page: Librarian & NAS Admin Guide">
+                    <i class="fa fa-angle-left"></i>
+                </a>
+                
+                
+                <a href="release-maintenance-protocol.html" class="navigation navigation-next " aria-label="Next page: Maintenance Lifecycle & Changelog">
+                    <i class="fa fa-angle-right"></i>
+                </a>
+                
+            
+        
+    </div>
+
+    
+    <script type="application/json" id="honkit-page-context">{"page":{"title":"Maintenance, Backup & Troubleshooting","level":"3.1","depth":1,"next":{"title":"Maintenance Lifecycle & Changelog","level":"3.2","depth":1,"path":"release-maintenance-protocol.md","ref":"release-maintenance-protocol.md","articles":[]},"previous":{"title":"Librarian & NAS Admin Guide","level":"2.2","depth":1,"path":"librarian-guide.md","ref":"librarian-guide.md","articles":[]},"dir":"ltr"},"config":{"plugins":["search","highlight","fontsettings"],"root":"./docs","styles":{"website":"styles/website.css"},"pluginsConfig":{"fontsettings":{"theme":"white","family":"sans","size":2},"search":{},"highlight":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","author":"Group Glitch Guardian (Oliveros, Rabe, Repe Jr.) — BSIT 4A","markdown":{},"pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"JHCSC E-Books & NAS System Manual (v1.1)","language":"en","gitbook":"*","description":"Official System Administration, Usability-Tested User Guide, and Maintenance Lifecycle Documentation for JHCSC_Ebooks_NAS"},"file":{"path":"maintenance-troubleshooting.md","mtime":"2026-11-30T16:19:05.481Z","type":"markdown"},"gitbook":{"version":"8.1.0","time":"2026-11-30T16:19:37.554Z"},"basePath":".","book":{"language":""}}</script>
+</div>
+
+        
+    <noscript>
+        <link rel="stylesheet" href="gitbook/noscript.css">
+    </noscript>
+    
+    <script src="gitbook/search_index_inline.js"></script>
+    <script src="gitbook/boot.js"></script>
+    
+    <script src="gitbook/gitbook.js" defer></script>
+    <script src="gitbook/theme.js" defer></script>
+    
+        
+        <script src="gitbook/@honkit/honkit-plugin-search/search-engine.js" defer></script>
+        
+    
+        
+        <script src="gitbook/@honkit/honkit-plugin-search/search.js" defer></script>
+        
+    
+        
+        <script src="gitbook/@honkit/honkit-plugin-lunr/lunr.min.js" defer></script>
+        
+    
+        
+        <script src="gitbook/@honkit/honkit-plugin-lunr/search-lunr.js" defer></script>
+        
+    
+
+    </body>
+</html>
+
