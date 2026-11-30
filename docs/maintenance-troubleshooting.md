@@ -47,7 +47,10 @@ When a user or librarian sees the **Storage Unavailable** (`storage_unavailable.
    Resolve-DnsName jhcsc-elib.local
    Test-NetConnection -ComputerName jhcsc-elib.local -Port 445
    ```
-3. **Clear Stale Cached IP (If Router Changed):** Delete `%TEMP%\jhcsc_nas_host_ip.cache` on the XAMPP server so `resolvePhysicalNasHost()` refreshes its IPv4 cache immediately.
+3. **Clear Stale Cached IP (If Router Changed):** Run the following PowerShell command on the XAMPP server to delete the cached IPv4 file (`%TEMP%\jhcsc_nas_host_ip.cache`) so `resolvePhysicalNasHost()` refreshes its mDNS lookup immediately:
+   ```powershell
+   Remove-Item "$env:TEMP\jhcsc_nas_host_ip.cache" -Force -ErrorAction SilentlyContinue
+   ```
 4. **Verify OpenMediaVault SMB Service:** Open the OpenMediaVault workbench (`http://jhcsc-elib.local:8081`), go to **Services -> SMB/CIFS**, and confirm `nas_storage` is enabled.
 
 ---
